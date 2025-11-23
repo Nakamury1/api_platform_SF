@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ asset('css/globals.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/signin.css') }}">
+    <title>Inscription</title>
+</head>
+<body>
+    <div class="signin-card">
+        <h1>CREER UN COMPTE</h1>
+        
+        <form method="post" id="signin-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstname">Prénom</label>
+                    <input type="text" id="firstname" name="firstname">
+                </div>
+
+                <div class="form-group">
+                    <label for="lastname">Nom</label>
+                    <input type="text" id="lastname" name="lastname">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="votre@email.com">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" minlength="8">
+            </div>
+
+            <button type="submit" class="btn-signin">S'inscrire</button>
+
+            <div class="signin-footer">
+                <p>Vous avez déjà un compte ? <a href="/login" class="link">Se connecter</a></p>
+            </div>
+        </form>
+    </div>
+
+<script>
+document.getElementById('signin-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const firstname = e.target.firstname.value;
+    const lastname = e.target.lastname.value;
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+
+    const response = await fetch('/signin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ firstname, lastname, email, password })
+    });
+
+    if (response.ok) {
+        const data = await response.json();
+        localStorage.setItem('jwt_token', data.token);
+        window.location.href = '/livres';
+    } else {
+        const error = await response.json();
+        alert(error.message || 'Erreur lors de l’inscription');
+    }
+});
+
+</script>
+
+
+</body>
+</html>

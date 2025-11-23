@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibl'IIM - Profil</title>
+    <link rel="stylesheet" href="{{ asset('css/globals.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/accueil.css') }}">
+</head>
+<body>
+    <header>
+        <h1 class="logo">Bibl'IIM</h1>
+        <nav>
+            <a href="/">Accueil</a>
+            <a href="/livres">Livres</a>
+            <a href="/profile" id="profile-link">Profil</a>
+            <a href="#" id="logout-link" onclick="logout()">Déconnexion</a>
+            <a href="/login" id="login-link" class="btn-login">Connexion</a>
+        </nav>
+    </header>
+
+<section class="profil-container">
+    <h2>Mon Profil</h2>
+
+    {% if user %}
+    <div class="profil-card">
+        <p>Prénom: {{ user.firstname ?? 'N/A' }}</p>
+        <p>Nom: {{ user.lastname ?? 'N/A' }}</p>
+        <p>Email: {{ user.email ?? 'N/A' }}</p>
+    </div>
+    
+    <h2>Mes livres empruntés</h2>
+    {% if user.borrowedBooks|length > 0 %}
+        <ul>
+           {% for book in user.borrowedBooks %}
+                <p>{{ book.title }}</p>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Vous n'avez emprunté aucun livre.</p>
+    {% endif %}
+
+{% else %}
+    <p>Vous devez être connecté pour accéder à cette page.</p>
+    <a class="btn-connect" href="/login">Se connecter</a>
+{% endif %}
+
+</section>
+
+<footer>
+    <p>&copy; 2025 LAM Sophie - Tous droits réservés.</p>
+</footer>
+
+<script src="{{ asset('js/script.js') }}" defer></script>
+
+</body>
+</html>
+

@@ -1,0 +1,72 @@
+@import './globals.css';
+
+body{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--deep-red);
+    padding: 2rem;
+}
+
+.login-card {
+    background-color: var(--background-text);
+    border-radius: 12px;
+    padding: 3rem;
+    width: 100%;
+    max-width: 450px;
+}
+
+.login-card h1 {
+    text-align: center;
+    color: var(--dark);
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--deep-red);
+    font-weight: 500;
+    font-size: 18px;
+}
+
+.form-group input[type="email"], .form-group input[type="password"] {
+    width: 100%;
+    padding: 0.875rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--red);
+    color: var(--background-text);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-footer {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.link {
+    color: var(--deep-red);
+    text-decoration: none;
+    font-size: 16px;
+}

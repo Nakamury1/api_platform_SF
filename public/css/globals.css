@@ -1,0 +1,64 @@
+:root{
+    --dark: #230007;
+    --yellow: #D7CF07;
+    --orange: #D98324;
+    --red: #A40606;
+    --deep-red: #5A0002;
+    --background-text: #fff5e6;
+}
+
+*{
+    margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	text-decoration: none;
+	list-style: none;
+}
+
+body{
+    background-color: #fff5e6;
+    height: 100vh;
+    width: auto;
+}
+
+/********************************** HEADER **********************************/
+
+header{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--deep-red);
+    color: var(--background-text);
+    padding: 20px 0;
+    font-size: 18px;
+}
+
+h1{
+    font-size: 30px;
+}
+
+nav a{
+    text-decoration: none;
+    color: var(--background-text);
+    padding: 0 10px;
+}
+
+.btn-login{
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 10px;
+    background-color: var(--orange);
+    color: var(--dark);
+}
+
+/********************************** FOOTER **********************************/
+
+footer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--dark);
+    color: var(--background-text);
+    padding: 10px 0;
+    font-size: 18px;
+}

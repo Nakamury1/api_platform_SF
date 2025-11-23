@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibl'IIM - Accueil</title>
+    <link rel="stylesheet" href="{{ asset('css/globals.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/accueil.css') }}">
+
+</head>
+<body>
+    <header>
+        <h1 class="logo">Bibl'IIM</h1>
+        <nav>
+            <a href="/">Accueil</a>
+            <a href="/livres">Livres</a>
+            <a href="/profile" id="profile-link">Profil</a>
+            <a href="#" id="logout-link" onclick="logout()">Déconnexion</a>
+            <a href="/login" id="login-link" class="btn-login">Connexion</a>
+        </nav>
+    </header>
+
+    <section class="arrivees">
+        <h3>TOUS NOS LIVRES</h3>
+
+        {% if books|length > 0 %}
+            {% for bookRow in books|batch(4) %}
+                <div class="books-arrived">
+                    {% for book in bookRow %}
+                        <div class="book-card">
+                            {% if book.media %}
+                                <div class="book-cover">
+                                    <img src="{{ asset(book.media.contentUrl) }}" alt="{{ book.title }}" class="img-fluid">
+                                </div>
+                            {% endif %}
+                            <h4>{{ book.title }}</h4>
+                            <p>{{ book.content|slice(0, 100) }}{% if book.content|length > 100 %}[...] {% endif %}</p>
+                            <p>Auteur: {{ book.author ? book.author.name : 'Non renseigné' }}</p>
+                            <p>Genre: {{ book.genre ? book.genre.type : 'Non renseigné' }}</p>
+
+                            {% if app.request.getSession().get('user_id') %}
+                                <a href="/emprunter/{{ book.id }}" class="btn-emprunter">Emprunter</a>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Pas de livres disponibles dans notre bibliothèque</p>
+        {% endif %}
+    </section>
+
+    <footer>
+        <p>&copy; 2025 LAM Sophie - Tous droits réservés.</p>
+    </footer>
+
+    <script src="{{ asset('js/script.js') }}" defer></script>
+
+</body>
+</html>
